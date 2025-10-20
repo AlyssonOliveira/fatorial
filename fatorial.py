@@ -16,29 +16,37 @@ import functools
 # ---------------------------
 # Implementação Iterativa
 # ---------------------------
-def fatorial_iterativo(n: int) -> int:
-    """Calcula o fatorial de n usando laço iterativo."""
-    # TODO: Implementar usando um laço for
-    pass
+def fatorial_iterativo(n):
+    if n < 0:
+        raise ValueError("O fatorial não está definido para números negativos.")
+    
+    resultado = 1
+    for i in range(2, n + 1):
+        resultado *= i
+    return resultado
 
 
 # ---------------------------
 # Implementação Recursiva
 # ---------------------------
-def fatorial_recursivo(n: int) -> int:
-    """Calcula o fatorial de n de forma recursiva."""
-    # TODO: Implementar usando recursão com caso base (n==0 ou n==1)
-    pass
+def fatorial_recursivo(n):
+    if n < 0:
+        raise ValueError("O fatorial não está definido para números negativos.")
+    if n == 0 or n == 1:
+        return 1
+    return n * fatorial_recursivo(n - 1)
 
 
 # ---------------------------
 # Implementação com LRU Cache
 # ---------------------------
 @functools.lru_cache(maxsize=None)
-def fatorial_lru(n: int) -> int:
-    """Calcula o fatorial de n com recursão + memoização (lru_cache)."""
-    # TODO: Implementar igual ao recursivo, mas com o decorador @lru_cache
-    pass
+def fatorial_lru(n):
+    if n < 0:
+        raise ValueError("O fatorial não está definido para números negativos.")
+    if n == 0 or n == 1:
+        return 1
+    return n * fatorial_lru(n - 1)
 
 
 # ---------------------------
