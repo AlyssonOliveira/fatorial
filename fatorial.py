@@ -33,7 +33,9 @@ def fatorial_iterativo(n: int) -> int:
 # ---------------------------
 def fatorial_recursivo(n: int) -> int:
     """Calcula o fatorial de n de forma recursiva."""
-    if n == 0 or n == 1: return 1
+    if n == 0 or n == 1:
+        return 1
+
     return n * fatorial_recursivo(n - 1)
 
 
